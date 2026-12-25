@@ -11,6 +11,7 @@ Website van Speurtocht Plus (https://www.speurtochtplus.nl), gebouwd met [Astro]
 | Over ons | `src/content/pages/over-ons.md` |
 | Homepage-teksten | `src/pages/index.astro` |
 | Download-pagina | `src/pages/download.astro` |
+| Privacybeleid en voorwaarden van de app (nl en en) | `src/legal/*.html` |
 | Contactgegevens, KvK/BTW, store-links, Web3Forms-sleutel | `src/config.ts` |
 
 **Nieuw artikel:** kopieer een bestaand `.md`-bestand in `src/content/articles/`, pas titel, datum en tekst aan en zet de afbeelding in `images/`. Het artikel verschijnt vanzelf op de artikelenpagina, de homepage en in de zoekfunctie.
@@ -26,6 +27,14 @@ npm run build    # bouwt naar dist/ en maakt de zoekindex (Pagefind)
 ```
 
 De zoekfunctie werkt alleen op een gebouwde site, niet in `npm run dev`.
+
+## Links van de app
+
+De app verwijst naar deze adressen. Verander of verwijder ze niet zonder een nieuwe app-versie:
+
+- `/privacy`, `/voorwaarden`, `/en/privacy` en `/en/terms`
+- `/play?id=…` staat in elke gedeelde QR-code. Heeft iemand de app, dan opent die. Anders toont `src/pages/play.astro` hoe je hem installeert.
+- `public/.well-known/` bewijst aan iOS en Android dat de app die links mag openen.
 
 ## Oude URL's
 

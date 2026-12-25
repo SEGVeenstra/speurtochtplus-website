@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import html from '../../legal/terms-en.html?raw';
+---
+<Base title="Terms and conditions" description="The terms and conditions of the Scavenger Hunt Plus app." lang="en">
+  <section>
+    <div class="narrow prose" set:html={html} />
+  </section>
+</Base>

@@ -20,7 +20,7 @@ const redirects = Object.fromEntries(
 
 export default defineConfig({
   site: 'https://www.speurtochtplus.nl',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/play/') })],
   build: { format: 'directory' },
   trailingSlash: 'ignore',
   redirects,

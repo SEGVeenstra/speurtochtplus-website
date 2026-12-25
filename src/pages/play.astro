@@ -1,0 +1,27 @@
+---
+// Hier komt iemand uit die de QR-code van een speurtocht scant zonder de app te hebben.
+import Base from '../layouts/Base.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+---
+<Base title="Speel een speurtocht" description="Open deze speurtocht in de Speurtocht Plus-app." noindex>
+  <section>
+    <div class="narrow">
+      <h1>Er wacht een speurtocht op je!</h1>
+      <p>Je speelt hem met de gratis app.</p>
+      <ol>
+        <li>Installeer de app.</li>
+        <li>Open hem en tik op de plusknop.</li>
+        <li>Scan de QR-code opnieuw.</li>
+      </ol>
+      <StoreBadges />
+      <div class="english" lang="en">
+        <h2>A scavenger hunt is waiting for you!</h2>
+        <p>Install the free app, tap the plus button and scan the QR code again.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  ol { padding-left: 1.4rem; margin: 0 0 1.5rem; }
+  .english { margin-top: 3rem; }
+</style>

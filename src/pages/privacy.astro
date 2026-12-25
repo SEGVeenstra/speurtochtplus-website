@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import html from '../legal/privacy-nl.html?raw';
+---
+<Base title="Privacybeleid" description="Het privacybeleid van de Speurtocht Plus-app.">
+  <section>
+    <div class="narrow prose" set:html={html} />
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+{
+  "applinks":{
+    "apps":[
+       
+    ],
+    "details":[
+      {
+        "appIDs":[
+          "9P4389B2DX.nl.segit.scavengerHunt.dev",
+          "9P4389B2DX.nl.segit.scavengerHunt.tst",
+          "9P4389B2DX.nl.segit.scavengerHunt"
+        ],
+        "components":[
+          {
+            "/":"/play*",
+            "comment":"Matches any URL with a path that starts with /play"
+          }
+        ]
+      }
+    ]
+  }
+}

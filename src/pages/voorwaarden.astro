@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import html from '../legal/voorwaarden-nl.html?raw';
+---
+<Base title="Algemene voorwaarden" description="De algemene voorwaarden van de Speurtocht Plus-app.">
+  <section>
+    <div class="narrow prose" set:html={html} />
+  </section>
+</Base>
