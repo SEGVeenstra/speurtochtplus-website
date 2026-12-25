@@ -4,7 +4,6 @@ import Base from '../layouts/Base.astro';
 <Base title="Zoeken" description="Zoek op de website van Speurtocht Plus." noindex>
   <section>
     <div class="narrow">
-      <span class="eyebrow">Zoeken</span>
       <h1>Zoeken</h1>
       <div id="search"></div>
       <p id="dev-note" hidden>De zoekfunctie werkt in de live site en na <code>npm run build</code>. In de dev-modus is er geen zoekindex.</p>
@@ -30,5 +29,6 @@ import Base from '../layouts/Base.astro';
   })();
 </script>
 <style is:global>
-  :root { --pagefind-ui-primary: var(--green-600); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--surface-2); --pagefind-ui-font: 'Nunito Variable', sans-serif; --pagefind-ui-border-radius: 16px; }
+  #search { --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--surface-2); --pagefind-ui-font: var(--font); --pagefind-ui-border-radius: 16px; }
+  #search mark { background: var(--gold); color: var(--brown); border-radius: 4px; }
 </style>

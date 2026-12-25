@@ -2,103 +2,144 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import CompassHero from '../components/CompassHero.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import hero from '../assets/hero.jpg';
-import logo from '../assets/logo.png';
+import editor from '../assets/app/editor.jpg';
+import question from '../assets/app/question.jpg';
+import share from '../assets/app/share.jpg';
+import compass from '../assets/app/compass.jpg';
+import finish from '../assets/app/finish.jpg';
 
 const articles = (await getCollection('articles')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const steps = [
-  { n: 1, t: 'Maak', d: 'Geef je speurtocht een naam en omschrijving en voeg GPS-coördinaten toe, eventueel met meerkeuzevragen.' },
-  { n: 2, t: 'Publiceer', d: 'Publiceer je speurtocht. Je betaalt alleen voor het publiceren.' },
-  { n: 3, t: 'Speel', d: 'Spelers scannen de QR-code en kunnen gaan speuren. Spelen is gratis, dus er zit geen limiet aan het aantal spelers!' },
+  { t: 'Zet je route uit', d: 'Tot 15 checkpoints, waar jij wilt.', img: editor, alt: 'Lijst met checkpoints in de app' },
+  { t: 'Verstop vragen', d: 'Meerkeuze, over wat er te zien is.', img: question, alt: 'Een vraag in de app' },
+  { t: 'Deel een QR-code', d: 'Spelers scannen hem met de app en gaan op pad.', img: share, alt: 'QR-code in de app' },
+  { t: 'Volg het kompas', d: 'Het wijst de weg en toont de afstand.', img: compass, alt: 'Kompas in de app' },
 ];
+const occasions = ['Kinderfeestjes', 'De camping', 'Teambuilding', 'Familiedagen', 'Horeca', 'Een zondag in het park'];
 ---
 <Base>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">🧭 De GPS-speurtocht app</span>
-        <h1>Ontdek de wereld op een <span class="mark">speelse</span> manier</h1>
-        <p class="lead">
-          Wij van Speurtocht Plus zijn van mening dat speurtochten leuk zijn voor elke gelegenheid, of het nou voor een kinderfeestje,
-          team-building sessie of activiteit op de camping is. Daarom hebben wij de Speurtocht Plus App ontwikkeld. Met onze app is het
-          heel eenvoudig om zelf GPS-speurtochten te maken.
-        </p>
-        <div class="cta">
-          <a class="btn btn-primary" href="/download">Download de app</a>
-          <a class="btn btn-ghost" href="/artikelen">Lees de artikelen</a>
-        </div>
-      </div>
-      <div class="art">
-        <div class="frame"><Image src={hero} alt="De Speurtocht Plus app met een speurtocht en het digitale kompas" width={900} loading="eager" /></div>
-        <Image class="badge" src={logo} alt="" width={96} height={96} />
-      </div>
-    </div>
-  </section>
+  <CompassHero />
 
-  <section class="how">
+  <section>
     <div class="container">
-      <span class="eyebrow">Zo werkt het</span>
-      <h2>De Speurtocht Plus App</h2>
-      <p class="lead2">Met onze speurtocht-app kun je heel eenvoudig en betaalbaar zelf een GPS-speurtocht maken.</p>
+      <h2>Van idee tot avontuur</h2>
       <ol class="steps">
         {steps.map((s) => (
-          <li><span class="num">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>
+          <li>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            <div class="phone"><Image src={s.img} alt={s.alt} width={460} /></div>
+          </li>
         ))}
       </ol>
-      <div class="center"><StoreBadges /></div>
     </div>
   </section>
 
-  <section class="latest">
+  <section class="finish">
+    <div class="container two">
+      <div class="phone"><Image src={finish} alt="Finishscherm met beker en confetti" width={560} /></div>
+      <div>
+        <h2>Een finish om voor te juichen</h2>
+        <p class="lead">Is het laatste checkpoint gevonden, dan vliegt de confetti in het rond.</p>
+        <ul>
+          <li>Zie hoeveel vragen je goed had.</li>
+          <li>Kijk terug op de hele route.</li>
+          <li>Geen bereik? Na het scannen werkt een speurtocht zonder internet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="container">
-      <span class="eyebrow">Artikelen</span>
+      <h2>Leuk voor</h2>
+      <ul class="for">{occasions.map((o) => <li>{o}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="cost">
+    <div class="container">
+      <h2>Wat kost het?</h2>
+      <div class="plans">
+        <div>
+          <h3>Gratis</h3>
+          <ul>
+            <li>Speurtochten spelen, met zoveel spelers als je wilt</li>
+            <li>Speurtochten maken</li>
+            <li>Je speurtocht zelf testen</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Met een Publisher-abonnement</h3>
+          <ul><li>Je speurtocht publiceren, zodat anderen hem kunnen spelen</li></ul>
+          <p>De actuele prijs zie je in de app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
       <h2>Inspiratie voor jouw speurtocht</h2>
-      <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
-      <p class="center"><a class="btn btn-ghost" href="/artikelen">Alle artikelen</a></p>
+      <div class="articles">{articles.map((a) => <ArticleCard article={a} />)}</div>
+      <a class="btn btn-ghost" href="/artikelen">Alle artikelen</a>
     </div>
   </section>
 
   <section class="help">
-    <div class="narrow panel">
+    <div class="container">
       <h2>Vragen of hulp nodig?</h2>
-      <p>Heb je vragen over de app of kun je wel wat hulp gebruiken met de app of het maken van een speurtocht? Neem dan contact met ons op.</p>
-      <a class="btn btn-primary" href="/contact">Naar de contactpagina</a>
+      <p class="lead">Kom je er niet uit met de app of met het maken van een speurtocht? We helpen je graag.</p>
+      <a class="btn btn-primary" href="/contact">Neem contact op</a>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="container">
+      <h2>Waar verstop jij het eerste checkpoint?</h2>
+      <StoreBadges />
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { position: relative; overflow: hidden; padding-block: clamp(2.5rem, 7vw, 5rem);
-    background:
-      radial-gradient(800px 500px at 90% 0%, rgb(6 176 232 / 0.25), transparent 60%),
-      radial-gradient(700px 450px at 0% 100%, rgb(16 192 128 / 0.22), transparent 60%); }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
-  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
-  .mark { background: linear-gradient(transparent 62%, var(--sun) 62%, var(--sun) 92%, transparent 92%); padding: 0 0.1em; }
-  .lead { font-size: 1.2rem; color: var(--ink-soft); }
-  .cta { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.6rem; }
-  .art { position: relative; }
-  .frame { border-radius: 36px; overflow: hidden; transform: rotate(2.5deg); box-shadow: 0 24px 50px rgb(6 120 140 / 0.35); border: 6px solid var(--surface); }
-  .frame img { width: 100%; height: auto; }
-  .badge { position: absolute; left: -22px; bottom: -22px; width: 92px; height: 92px; filter: drop-shadow(0 8px 14px rgb(0 80 40 / 0.35)); animation: bob 5s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(-8px) rotate(8deg); } }
-  @media (prefers-reduced-motion: reduce) { .badge { animation: none; } }
+  .lead { font-size: 1.3rem; line-height: 1.5; max-width: 52ch; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.1rem, 2.4vw, 2rem); margin: 2.4rem 0 0; padding: 0; list-style: none; }
+  .steps li { border-radius: var(--radius); padding: 1.6rem 1.5rem 0; overflow: hidden; display: flex; flex-direction: column; }
+  .steps h3 { margin: 0; }
+  .steps p { font-size: 1.06rem; line-height: 1.4; margin: 0.5rem 0 1.5rem; }
+  .steps .phone { margin: auto auto -70px; width: 100%; max-width: 230px; }
+  .steps li:nth-child(1) { background: var(--sky); color: var(--navy); }
+  .steps li:nth-child(2) { background: var(--gold); color: var(--brown); }
+  .steps li:nth-child(3) { background: var(--mint); color: var(--forest); }
+  .steps li:nth-child(4) { background: var(--forest); color: #fff; }
 
-  .how { background: var(--surface); border-block: 1px solid var(--line); text-align: center; }
-  .lead2 { color: var(--ink-soft); max-width: 55ch; margin-inline: auto; font-size: 1.15rem; }
-  .steps { list-style: none; padding: 0; margin: 2.5rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; text-align: left; counter-reset: s; }
-  .steps li { background: var(--bg); border: 2px dashed var(--line); border-radius: var(--radius); padding: 1.6rem 1.5rem 1.4rem; position: relative; }
-  .steps li:nth-child(2) { transform: rotate(1deg); } .steps li:nth-child(1) { transform: rotate(-1deg); } .steps li:nth-child(3) { transform: rotate(-0.6deg); }
-  .num { position: absolute; top: -18px; left: 20px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-500), var(--green-500)); color: #fff; font-family: 'Fredoka Variable', sans-serif; font-weight: 600; font-size: 1.2rem; box-shadow: 0 6px 14px rgb(6 176 232 / 0.4); }
-  .steps h3 { margin-top: 0.3rem; }
-  .steps p { margin: 0; color: var(--ink-soft); }
-  .center { display: flex; justify-content: center; margin-top: 1rem; }
-  .grid { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin: 1.8rem 0 2rem; }
-  .latest { text-align: left; }
-  .help { padding-top: 0; }
-  .panel { text-align: center; background: linear-gradient(135deg, var(--blue-500), var(--green-500)); color: #fff; border-radius: 34px; padding: clamp(2rem, 5vw, 3.2rem); box-shadow: var(--shadow); }
-  .panel h2 { color: #fff; } .panel p { color: #eafff6; }
-  .panel .btn-primary { background: #fff; color: var(--green-700); box-shadow: 0 8px 20px rgb(0 0 0 / 0.18); }
+  .finish { background: var(--gold); color: var(--brown); }
+  .two { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6.8rem); align-items: center; }
+  .finish ul, .cost ul { margin: 0; padding-left: 1.3rem; }
+  .finish li, .cost li { margin: 0.5rem 0; }
+
+  .for { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  .for li { background: var(--surface-2); border-radius: 999px; padding: 0.8rem 1.6rem; font-size: clamp(1.2rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.4; }
+  .for li:nth-child(3n + 1) { background: var(--mint); color: var(--forest); }
+  .for li:nth-child(3n + 2) { background: var(--sky); color: var(--navy); }
+
+  .cost { background: var(--sky); color: var(--navy); }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+  .plans > div { background: #fff; border-radius: var(--radius); padding: 1.9rem; }
+  .plans p { margin: 0.8rem 0 0; }
+
+  .articles { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin: 2rem 0; }
+  .help { background: var(--mint); color: var(--forest); }
+  .end { background: var(--forest); color: #fff; padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+
+  @media (max-width: 980px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    .two, .plans { grid-template-columns: minmax(0, 1fr); }
+    .two .phone { margin-inline: auto; order: 2; }
+  }
+  @media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } .steps .phone { max-width: 240px; margin-bottom: -150px; } }
 </style>

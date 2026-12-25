@@ -7,7 +7,6 @@ const articles = (await getCollection('articles')).sort((a, b) => +b.data.date -
 <Base title="Artikelen" description="Tips en inspiratie om je eigen GPS-speurtocht te maken: voor kinderfeestjes, de camping, teambuilding en horeca.">
   <section>
     <div class="container">
-      <span class="eyebrow">Artikelen</span>
       <h1>Tips & inspiratie</h1>
       <div class="grid">{articles.map((a) => <ArticleCard article={a} />)}</div>
     </div>
